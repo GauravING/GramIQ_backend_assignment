@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farm Finance Data Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>Farm Finance Report Form</h1>
+
+<!-- IMPORTANT: action and method added -->
+<form id="farmForm" action="/submit" method="POST">
+
+    <!-- FARMER & CROP DETAILS -->
+    <section>
+        <h2>Farmer & Crop Details</h2>
+
+        <label>Farmer Name</label>
+        <input type="text" name="farmer_name" required>
+
+        <label>Crop Name</label>
+        <input type="text" name="crop_name" required>
+
+        <label>Season</label>
+        <select name="season" required>
+            <option value="">Select</option>
+            <option value="Kharif">Kharif</option>
+            <option value="Rabi">Rabi</option>
+            <option value="Zaid">Zaid</option>
+            <option value="Other">Any other</option>
+        </select>
+
+        <label>Total Acres</label>
+        <input type="number" name="total_acres" step="0.01" required>
+
+        <!-- These fields are optional for backend (not used in calculations)
+             but safe to keep for future -->
+        <label>Date of Sowing</label>
+        <input type="date" name="date_sowing">
+
+        <label>Date of Harvest</label>
+        <input type="date" name="date_harvest">
+
+        <label>Location (Village / Taluka / District / State)</label>
+        <input type="text" name="location">
+    </section>
+
+    <!-- EXPENSE DETAILS -->
+    <section>
+        <h2>Expense Details</h2>
+
+        <table id="expenseTable">
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </table>
+
+        <button type="button" onclick="addExpenseRow()">Add Expense</button>
+    </section>
+
+    <!-- INCOME DETAILS -->
+    <section>
+        <h2>Income Details</h2>
+
+        <table id="incomeTable">
+            <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </table>
+
+        <button type="button" onclick="addIncomeRow()">Add Income</button>
+    </section>
+
+    <br>
+    <button type="submit">Generate PDF Report</button>
+
+</form>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
